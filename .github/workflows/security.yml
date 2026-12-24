@@ -12,7 +12,7 @@ jobs:
     container: semgrep/semgrep
     steps:
       - uses: actions/checkout@v4
-      - run: semgrep scan --config p/default --error --severity WARNING app/
+      - run: semgrep scan --config p/python --error --severity WARNING app/
 
   secret-scan-gitleaks:
     runs-on: ubuntu-latest
