@@ -13,7 +13,7 @@ jobs:
     container: semgrep/semgrep
     steps:
       - uses: actions/checkout@v4
-      - run: semgrep scan  --config p/owasp-top-ten --error --severity WARNING app/
+      - run: semgrep scan  --config p/owasp-top-ten --error  app/
 
   secret-scan-gitleaks:
     runs-on: ubuntu-latest
