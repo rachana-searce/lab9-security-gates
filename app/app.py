@@ -7,11 +7,8 @@ app = Flask(__name__)
 def get_user():
     name = request.args.get("name", "")
     conn = sqlite3.connect("users.db")
-    # VULNERABLE: SQL built by string concatenation
-    query = "SELECT * FROM users WHERE name = '" + name + "'"
-    rows = conn.execute(query).fetchall()
+    rows = conn.execute("SELECT * FROM users WHERE name = ?", (name,)).fetchall()
     return str(rows)
 
 if __name__ == "__main__":
-    # VULNERABLE: debug mode exposes the Werkzeug debugger
-    app.run(debug=True, host="0.0.0.0")
+    app.run(host="127.0.0.1")
